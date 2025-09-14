@@ -1,0 +1,49 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ * int val;
+ * ListNode next;
+ * ListNode() {}
+ * ListNode(int val) { this.val = val; }
+ * ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+     public ListNode sortList(ListNode head) {
+        if(head == null || head.next == null){
+            return head;
+        }
+        // 2 3 1 5 6 7 4
+        ListNode fast = head.next;
+        ListNode slow = head;
+        while (fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        ListNode mid = slow.next;
+        slow.next = null;
+
+        ListNode left = sortList(mid);
+        ListNode right = sortList(head);
+
+        return mergeTwoList(left, right);
+
+    }
+
+    private ListNode mergeTwoList(ListNode head1, ListNode head2){
+        if(head1 == null){
+            return head2;
+        } else if (head2 == null) {
+            return head1;
+        }else if(head1.val < head2.val){
+            head1.next = mergeTwoList(head1.next, head2);
+            return head1;
+        }else {
+            head2.next = mergeTwoList(head1, head2.next);
+            return head2;
+        }
+    }
+}
+//runtime:24 ms
+//memory:57.4 MB

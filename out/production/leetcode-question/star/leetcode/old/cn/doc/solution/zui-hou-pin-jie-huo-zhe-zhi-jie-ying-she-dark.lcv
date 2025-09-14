@@ -1,0 +1,294 @@
+# 解法一：最后拼接
+
+<![Z 字型变换.001.jpeg](https://pic.leetcode.cn/1721271982-fHNpCK-Z%20%E5%AD%97%E5%9E%8B%E5%8F%98%E6%8D%A2.001.jpeg),
+![Z 字型变换.002.jpeg](https://pic.leetcode.cn/1721271987-mxXFWw-Z%20%E5%AD%97%E5%9E%8B%E5%8F%98%E6%8D%A2.002.jpeg),
+![Z 字型变换.003.jpeg](https://pic.leetcode.cn/1721271991-Egltvd-Z%20%E5%AD%97%E5%9E%8B%E5%8F%98%E6%8D%A2.003.jpeg),
+![Z 字型变换.004.jpeg](https://pic.leetcode.cn/1721271995-NXzDei-Z%20%E5%AD%97%E5%9E%8B%E5%8F%98%E6%8D%A2.004.jpeg),
+![Z 字型变换.005.jpeg](https://pic.leetcode.cn/1721271998-xOfzcz-Z%20%E5%AD%97%E5%9E%8B%E5%8F%98%E6%8D%A2.005.jpeg)>
+
+<br> </br>
+
+拼接之前可用其他数据结构代替列表存储每行的多个字符：
+- C++ 等字符串可变的语言：字符串
+- Java：StringBuilder
+
+最大 $i = numRows - 1$，我们可以在 $i$ 增至 $numRows - 1$ 之前使 $i$ 递增，而后递减直至 $i = 0$。
+
+* []
+
+```C++
+class Solution {
+public:
+    string convert(string s, int numRows) {
+        // 多行字符列表
+        vector<string> matrix(s.length());
+
+        // diff == -1 表示 i 递减，diff == 1 表示 i 递增。
+        // 视为 i 即将从 1 减至 0，然后开始递增，这样代码好写。
+        int i = 1;
+        int diff = -1;
+
+        // 遍历更新 matrix
+        for(char c : s){
+            i += diff;
+            if(i == 0 || i == numRows - 1) diff *= -1; // 变更递减或递增
+
+            matrix[i] += c;
+        }
+
+        // 拼接
+        string result;
+        for(auto& row : matrix) {
+            result += row;
+        }
+
+        return result;
+    }
+};
+```
+
+* []
+
+```Java
+class Solution {
+    public String convert(String s, int numRows) {
+        // 多行字符列表
+        StringBuilder[] matrix = new StringBuilder[s.length()];
+        for (int i = 0; i < s.length(); i++) {
+            matrix[i] = new StringBuilder();
+        }
+
+        // diff == -1 表示 i 递减，diff == 1 表示 i 递增。
+        // 视为 i 即将从 1 减至 0，然后开始递增，这样代码好写。
+        int i = 1;
+        int diff = -1;
+
+        // 遍历更新 matrix
+        for (char c : s.toCharArray()) {
+            i += diff;
+            if (i == 0 || i == numRows - 1) diff *= -1; // 变更递减或递增
+
+            matrix[i].append(c);
+        }
+
+        // 拼接
+        StringBuilder result = new StringBuilder();
+        for (StringBuilder row : matrix) {
+            result.append(row);
+        }
+
+        return result.toString();
+    }
+}
+```
+
+* []
+
+```Python
+class Solution:
+    def convert(self, s: str, numRows: int) -> str:
+        # 多行字符列表
+        matrix = [[] for _ in range(len(s))]
+
+        # diff == -1 表示 i 递减，diff == 1 表示 i 递增。
+        # 视为 i 即将从 1 减至 0，然后开始递增，这样代码好写。
+        i = 1
+        diff = -1 
+
+        # 遍历更新 matrix
+        for char in s:
+            i += diff
+            if i == 0 or i == numRows - 1:
+                diff *= -1 # 变更递减或递增
+
+            matrix[i].append(char)
+
+        # 拼接
+        return ''.join(''.join(row) for row in matrix)
+```
+
+* []
+
+```Kotlin
+class Solution {
+    fun convert(s: String, numRows: Int): String {
+        // 多行字符列表
+        val matrix = Array(s.length){ mutableListOf<Char>() }
+        
+        // diff == -1 表示 i 递减，diff == 1 表示 i 递增。
+        // 视为 i 即将从 1 减至 0，然后开始递增，这样代码好写。
+        var i = 1
+        var diff = -1 
+
+        // 遍历更新 matrix
+        for(char in s){
+            i += diff
+            if(i == 0 || i == numRows -  1) diff *= -1 // 变更递减或递增
+
+            matrix[i] += char 
+        }
+
+        // 拼接
+        return matrix.joinToString(""){ it.joinToString("") }
+    }
+}
+```
+
+读者不熟悉 $\Theta$ 视为 $O$ 即可。
+时间复杂度：$\Theta(n)$
+空间复杂度：$\Theta(n)$
+
+# 解法二：映射
+
+![Screenshot 2024-07-18 at 3.28.13 PM.png](https://pic.leetcode.cn/1721287707-hfZQVW-Screenshot%202024-07-18%20at%203.28.13%20PM.png)
+
+如上图所示，N 字型的字符串中，同种颜色对应一个周期。
+
+记周期长度为 $t$，$t = 2(numRows -1)$
+
+记各周期第一个字符 (`P, I, N`)在原字符串中的下标为 $j$，$j$ 依次为 $0, t, 2t, ...$。
+
+那么以图中字符 `S` 为例，当前行数为 $i$。
+设顶部字符 `I` 的下标为 $j$，实际为 $t$。
+则 `S` 的下标为 $j + i$，与 `S` 同周期同行的 `I` 的对应下标为 $j - i + t$。
+
+注意同一周期内每行可能有两个字符，也可能只有一个。
+
+那么我们可以枚举行数 $i$，再嵌套枚举 $j$，得到每行的字符，直接放入待返回的字符串尾部即可。
+
+* []
+
+```C++
+class Solution {
+public:
+    string convert(string s, int numRows) {
+        int n = s.length();
+        // 结果和原字符串一致，可以直接返回。
+        // 而且 numRows == 1 会导致周期长度为 0，必须判断。
+        if (numRows == 1 || numRows >= n) return s;
+
+        string ans;
+        // 周期长度
+        int t = numRows * 2 - 2;
+
+        // 枚举 i
+        for (int i = 0; i < numRows; ++i) {
+            // 枚举 j，n-i 为防止下面的 j+i 越界
+            for (int j = 0; j < n - i; j += t) {
+                // 添加周期的第一个字符
+                ans += s[j + i];
+                // 尝试添加周期的第二个字符，可能不存在
+                if (i >= 1 && i < numRows - 1 && j - i + t < n)
+                    ans += s[j - i + t];
+            }
+        }
+
+        return ans;
+    }
+};
+```
+
+* []
+
+```Python
+class Solution:
+    def convert(self, s: str, numRows: int) -> str:
+        n = len(s)
+        # 结果和原字符串一致，可以直接返回。
+        # 而且 numRows == 1 会导致周期长度为 0，必须判断。
+        if numRows == 1 or numRows >= n:
+            return s
+
+        ans = []
+        # 周期长度
+        t = numRows * 2 - 2
+
+        # 枚举 i
+        for i in range(numRows):
+            # 枚举 j，n-i 为防止下面的 j+i 越界
+            for j in range(0, n - i, t):
+                # 添加周期的第一个字符
+                ans.append(s[j + i])
+                # 尝试添加周期的第二个字符，可能不存在
+                if i >= 1 and i < numRows - 1 and j - i + t < n:
+                    ans.append(s[j - i + t])
+
+        return ''.join(ans)
+```
+
+* []
+
+```Java
+class Solution {
+    public String convert(String s, int numRows) {
+        int n = s.length();
+        // 结果和原字符串一致，可以直接返回。
+        // 而且 numRows == 1 会导致周期长度为 0，必须判断。
+        if (numRows == 1 || numRows >= n) return s;
+
+        StringBuilder ans = new StringBuilder();
+        // 周期长度
+        int t = numRows * 2 - 2;
+
+        // 枚举 i
+        for (int i = 0; i < numRows; ++i) {
+            // 枚举 j，n-i 为防止下面的 j+i 越界
+            for (int j = 0; j < n - i; j += t) {
+                // 添加周期的第一个字符
+                ans.append(s.charAt(j + i));
+                // 尝试添加周期的第二个字符，可能不存在
+                if (i >= 1 && i < numRows - 1 && j - i + t < n)
+                    ans.append(s.charAt(j - i + t));
+            }
+        }
+
+        return ans.toString();
+    }
+}
+```
+
+* []
+
+```Kotlin
+class Solution {
+    fun convert(s: String, numRows: Int): String {
+        val n = s.length 
+        // 结果和原字符串一致，可以直接返回。
+        // 而且 numRows == 1 会导致周期长度为 0，必须判断。
+        if(numRows == 1 || numRows >= n) return s
+        
+        val ans = mutableListOf<Char>()
+        // 周期长度
+        val t = numRows * 2 -2 
+
+        // 枚举 i
+        for(i in 0..< numRows){
+            // 枚举 j 
+            for(j in i..< n step t){
+                // 添加周期的第一个字符
+                ans += s[j + i]
+                // 尝试添加周期的第二个字符，可能不存在
+                if(i in 1..<(numRows-1) && j - i + t < n)
+                    ans += s[j - i + t]
+            }
+        }
+
+        return ans.joinToString("")
+    }
+}
+```
+
+时间复杂度：$O(n)$，因为考虑了提前返回，所以不是 $\Theta(n)$
+空间复杂度：忽略返回值
+- C++ 等字符串可变的语言：$\Theta(1)$
+- 其他语言：$O(n)$
+
+# 推广
+
+以下皆为个人所著，兼顾了职场面试和本硕阶段的学术考试。
+- [不同层次的面试算法学习规划](https://leetcode.cn/circle/discuss/xV68NV/)
+- [附个人题解的双指针题单](https://leetcode.cn/circle/discuss/BI95fj/)
+- [图论入门](https://leetcode.cn/leetbook/detail/introduction-to-graph/)
+- [图论进阶](https://leetcode.cn/leetbook/detail/advanced-graph-theory/)
+
+点赞关注不迷路。祝君早日上岸，飞黄腾达！

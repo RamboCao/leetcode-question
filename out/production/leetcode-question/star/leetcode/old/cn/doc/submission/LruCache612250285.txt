@@ -1,0 +1,97 @@
+class LRUCache {
+
+    private int capacity;
+    private int size;
+    private Map<Integer, DoubleLinkedNode> cache;
+    private DoubleLinkedNode head;
+    private DoubleLinkedNode tail;
+
+    public LRUCache(int capacity) {
+        this.capacity = capacity;
+        this.size = 0;
+        this.cache = new HashMap();
+        this.head = new DoubleLinkedNode();
+        this.tail = new DoubleLinkedNode();
+        head.next = tail;
+        tail.prev = head;    
+    }
+    
+    public int get(int key) {
+        if(cache.containsKey(key)){
+            DoubleLinkedNode node =  cache.get(key);
+            moveToHead(node);
+            return node.value;
+        }
+        return -1;
+    }
+    
+    public void put(int key, int value) {
+        if(cache.containsKey(key)){
+            // update value and move to head
+            DoubleLinkedNode node = cache.get(key);
+            node.value = value;
+            cache.put(key, node);
+            moveToHead(node);
+        }else{
+            if (size >= capacity){
+                DoubleLinkedNode node = removeTail();
+                cache.remove(node.key);
+                size--;
+            }
+            // judge capacity and size
+            DoubleLinkedNode node = new DoubleLinkedNode(key, value);
+            addToHead(node);
+            cache.put(key, node);
+            size++;
+        }
+    }
+
+    public void addToHead(DoubleLinkedNode node){
+        node.next = head.next;
+        head.next.prev = node;
+        head.next = node;
+        node.prev = head;
+    }
+
+    public DoubleLinkedNode removeTail(){
+       DoubleLinkedNode node = tail.prev;
+       remove(node);
+       return node;
+    }
+
+    public void moveToHead(DoubleLinkedNode node){
+        remove(node);
+        addToHead(node);
+    }
+
+    public void remove(DoubleLinkedNode node){
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    class DoubleLinkedNode {
+        private int key;
+        private int value;
+        private DoubleLinkedNode prev;
+        private DoubleLinkedNode next;
+
+        public DoubleLinkedNode(){
+
+        }
+
+        public DoubleLinkedNode(int key, int value){
+            this.key = key;
+            this.value = value;
+        }
+    }
+
+}
+
+/**
+ * Your LRUCache object will be instantiated and called as such:
+ * LRUCache obj = new LRUCache(capacity);
+ * int param_1 = obj.get(key);
+ * obj.put(key,value);
+ */
+//runtime:73 ms
+//memory:111.4 MB

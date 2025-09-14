@@ -1,0 +1,26 @@
+class Solution {
+ private static final String[] relation = new String[]{"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+    private final List<String> letterCombinationsRes = new ArrayList<>();
+    public List<String> letterCombinations(String digits) {
+        if (digits.isEmpty()){
+            return letterCombinationsRes;
+        }
+        letterCombinationsCore(digits, 0, new StringBuilder());
+        return letterCombinationsRes;
+    }
+
+    private void letterCombinationsCore(String digits, int index, StringBuilder tempList){
+        if (tempList.length() == digits.length()){
+            letterCombinationsRes.add(tempList.toString());
+            return;
+        }
+        String relationNum = relation[digits.charAt(index) - '0'];
+        for (int i = 0; i < relationNum.length(); i++) {
+            tempList.append(relationNum.charAt(i));
+            letterCombinationsCore(digits, index + 1, tempList);
+            tempList.deleteCharAt(tempList.toString().length() - 1);
+        }
+    }
+}
+//runtime:0 ms
+//memory:40.9 MB

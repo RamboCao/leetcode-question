@@ -1,0 +1,23 @@
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        Map<Integer, Integer> result = new HashMap<>();
+        for (int num : nums) {
+            result.put(num, num);
+        }
+
+        int maxLen = 0;
+        for (int num : nums){
+            if (!result.containsKey(num-1)){
+                int right = result.get(num);
+                while (result.containsKey(right+1)){
+                    right = result.get(right+1);
+                }
+                result.put(num, right);
+                maxLen = Math.max(maxLen, right-num+1);
+            }
+        }
+        return maxLen;
+    }
+}
+//runtime:28 ms
+//memory:63.6 MB

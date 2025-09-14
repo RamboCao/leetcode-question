@@ -1,0 +1,28 @@
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int maxLen = 0;
+        int left = 0;
+        if (s.length() == 0){
+            return maxLen;
+        }
+
+        // abba
+        // a: left = 0 maxLen = 1, tempLen = 1
+        // b: left = 0 maxLen = 2, tempLen = 2
+        // b: left = max(2, 0) = 2 maxLen = 2, tempLen = 2
+        // a: left = max(2, 1) = 2 maxLen = 2, tempLen = 2
+        Map<Character, Integer> helper = new HashMap<>();
+        for (int i = 0; i < s.length(); i++) {
+            if (helper.containsKey(s.charAt(i))){
+                left = Math.max(left, helper.get(s.charAt(i)) + 1);
+            }
+            helper.put(s.charAt(i), i);
+            maxLen = Math.max(i - left + 1, maxLen);
+        }
+
+        return maxLen;
+    }
+}
+
+//runtime:7 ms
+//memory:38.5 MB

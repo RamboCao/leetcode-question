@@ -1,0 +1,28 @@
+class Solution{
+public:
+	int longestValidParentheses(string s) {
+		return max(Calculate(s, 0, 1, s.size(), '('), Calculate(s, s.size(), -1,0, ')'));
+	}
+
+private:
+	int Calculate(string s, int i, int flag, int end, char Temp){
+		int sum = 0, maxlen = 0, curlen = 0, validlen = 0;
+		for (; i != end; i += flag) {
+			sum += (s[i] == Temp) ? 1 : -1;
+			curlen++;
+			if (sum < 0) {
+				maxlen = max(validlen, maxlen);
+				curlen = 0;
+				sum = 0;
+			}
+			else if(sum == 0){
+				validlen = curlen;
+			}
+		}
+		return maxlen > validlen ? maxlen : validlen;
+
+	}
+
+};
+//runtime:12 ms
+//memory:8.9 MB

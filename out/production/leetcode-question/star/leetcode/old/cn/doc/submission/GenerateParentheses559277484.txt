@@ -1,0 +1,30 @@
+class Solution {
+    List<String> generateParenThesisRes = new ArrayList<>();
+    public List<String> generateParenthesis(int n) {
+        if (n == 0){
+            return generateParenThesisRes;
+        }
+
+        generateParenthesisCore(n, n,new StringBuilder());
+        return generateParenThesisRes;
+    }
+
+    public void generateParenthesisCore(int left, int right, StringBuilder temp){
+        if (left == 0 && right == 0){
+            generateParenThesisRes.add(temp.toString());
+        }
+
+        if (left > 0){
+            generateParenthesisCore(left - 1, right, temp.append("("));
+            temp.deleteCharAt(temp.length() - 1);
+        }
+        if (left < right){
+            generateParenthesisCore(left, right - 1, temp.append(")"));
+            temp.deleteCharAt(temp.length() - 1);
+        }
+
+    }
+}
+
+//runtime:1 ms
+//memory:41.9 MB

@@ -1,0 +1,19 @@
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+        Stack<Integer> maxStack = new Stack<>();
+        int len = temperatures.length;
+        int[] result = new int[len];
+        int i = 0;
+        while (i < len){
+            while (!maxStack.isEmpty() && temperatures[i] > temperatures[maxStack.peek()]) {
+                result[maxStack.peek()] = i - maxStack.peek();
+                maxStack.pop();
+            }
+            maxStack.push(i);
+            i++;
+        }
+        return result;
+    }
+}
+//runtime:228 ms
+//memory:61.4 MB

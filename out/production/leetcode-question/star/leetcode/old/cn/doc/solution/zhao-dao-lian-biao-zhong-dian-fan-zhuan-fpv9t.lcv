@@ -1,0 +1,58 @@
+### 解题思路
+
+此处撰写解题思路
+
+### 代码
+
+* java
+
+```java
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+       if(head == null||head.next == null){
+           return true;
+       }
+       ListNode fast = head;
+       ListNode slow = head;
+       //找到链表的中点
+       while(fast.next!=null&&fast.next.next != null){
+           fast = fast.next.next;
+           slow = slow.next;
+       }
+       //反转
+       slow = reverse(slow.next);
+        //对比
+       while(slow!=null&&head!=null){
+           if(head.val!=slow.val){
+               return false;
+           }
+           head = head.next;
+           slow = slow.next;
+       }
+       return true;
+    }
+    //反转链表
+    public ListNode reverse(ListNode node){
+        ListNode n = null;
+        ListNode r = null;
+        while(node!=null){
+            n = node;
+            node = node.next;
+            n.next = r;
+            r = n;
+        }
+        return r;
+    }
+}
+```
+

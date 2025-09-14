@@ -1,0 +1,20 @@
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        int len = nums.length;
+        // helper index 下标中存储的是否为 target - index
+        // nums = [2,7,11,15], target = 9. result = [0,1]
+        //(2, 0), (7, 1)
+        Map<Integer, Integer> helper = new HashMap<>();
+        for (int i = 0; i < len; i++) {
+            if (helper.containsKey(target-nums[i])){
+                // 这里不需要通过 helper.get(nums[i]) 获取下标，因为此时还没放进去，只要使用下标 i 就可以
+                return new int[]{helper.get(target-nums[i]), i};
+            }
+            helper.put(nums[i], i);
+        }
+        return new int[2];
+    }
+}
+
+//runtime:2 ms
+//memory:38.3 MB

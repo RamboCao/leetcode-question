@@ -1,0 +1,22 @@
+class Solution {
+    public boolean canJump(int[] nums) {
+        // dp[i] 表示从 i 能跳到的最大位置
+        int[] dp = new int[nums.length];
+        dp[0] = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            // 经过 i 和不经过 i 的最大长度
+            dp[i] = Math.max(dp[i-1], i + nums[i]);
+            if (dp[i] == nums.length - 1){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+//total_testcases:174
+//total_correct:62
+//input_formatted:[0]
+//expected_output:true
+//code_output:false
+//last_testcase:[0]

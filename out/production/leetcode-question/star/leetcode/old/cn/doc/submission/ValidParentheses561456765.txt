@@ -1,0 +1,21 @@
+class Solution {
+    public boolean isValid(String s) {
+        Map<String, String> map = new HashMap<>();
+        map.put(")", "(");
+        map.put("]", "[");
+        map.put("}", "{");
+        Stack<String> stack = new Stack<>();
+        for (Character ch : s.toCharArray()){
+            if (map.containsValue(ch.toString())){
+                stack.push(ch.toString());
+            }else {
+                if (stack.isEmpty() || !Objects.equals(map.get(ch.toString()), stack.pop())){
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+}
+//runtime:3 ms
+//memory:41.4 MB

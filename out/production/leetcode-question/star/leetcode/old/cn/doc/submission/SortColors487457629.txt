@@ -1,0 +1,38 @@
+class Solution {
+    // 输入：nums = [2,0,2,1,1,0]
+    //输出：[0,0,1,1,2,2]
+    public void sortColors(int[] nums) {
+        // all in [0, p0) == 0
+        // all in [p0, i] == 1
+        // all in (p2, len-1] = 2
+        // 定义不变量，每个区间内初始都是空的，都是半开区间，为什么不能是全闭空间，因为全闭空间就会至少存在一个值
+        // 0-p0 没有值，所以定义 p0 = 0, p0-i 没有值所以 i=p0=0, p2-len-1 没有值，所以 p2=len-1
+        // 考虑结束条件：当 i == p2 时， 由于 [p0, i) 和 (p2, len-1] 这两个半开区间存在一个位置 p2 没进行比较， 所以 i > p2 时循环结束
+        int len = nums.length;
+        int p1 = 0, p2 = len -1;
+        int i = 0;
+        while(i <= p2){
+            if (nums[i] == 2){
+                swap(nums, i, p2);
+                p2--;
+                // 这个地方还不太确定交换回来的时什么，所以等待下一次判断
+                // 如果交换回来的是 2，那么不能进行下一个判断
+                // {2, 0, 2, 1, 1, 2}
+                // i++;
+            }else if (nums[i] == 0){
+                swap(nums, i, p1);
+                p1++;
+                i++;
+            }else{
+                i++;
+            }
+        }
+    }
+    private void swap(int[] nums, int p1, int p2){
+        int temp = nums[p1];
+        nums[p1] = nums[p2];
+        nums[p2] = temp;
+    }
+}
+//runtime:0 ms
+//memory:39.8 MB

@@ -1,0 +1,26 @@
+class Solution {
+    public List<List<Integer>> combinationSumRes = new ArrayList<>();
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        combinationSumCore(candidates, 0, target, new ArrayList<>());
+        return combinationSumRes;
+    }
+
+    private void combinationSumCore(int[] candidates, int begin, int target, List<Integer> tempResult){
+        if (target < 0){
+            return;
+        }
+
+        if(target == 0){
+            combinationSumRes.add(new ArrayList<>(tempResult));
+            return;
+        }
+
+        for (int i = begin; i < candidates.length; i++) {
+            tempResult.add(candidates[i]);
+            combinationSumCore(candidates, i, target - candidates[i], tempResult);
+            tempResult.remove(tempResult.size() - 1);
+        }
+    }
+}
+//runtime:2 ms
+//memory:43.5 MB

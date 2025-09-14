@@ -1,0 +1,95 @@
+## 滑动窗口
+
+从两边选卡片，选 `k` 张，卡片总数量为 `n` 张，即有 `n - k` 张不被选择。
+
+所有卡片总和 `sum` 固定，要使选择的 `k` 张的总和最大，反过来就是要让不被选择的 `n - k` 张总和最小。
+
+原问题等价为：**从 `cardPoints` 中找长度为 `n - k` 的连续段，使其总和最小。**
+
+具体的，用变量 `sum` 代指 `cardPoints` 总和，`cur` 代表长度固定为 `n - k` 的当前窗口总和，`minv` 代表所有长度为 `n - k` 的窗口中总和最小的值。
+
+起始先将滑动窗口压满，取得第一个滑动窗口的目标值 `cur`（同时更新为 `minv`），随后往后继续处理 `cardPoints`，每往前滑动一位，需要删除一个和添加一个元素，并不断更新 `minv`，最终 `sum - minv` 即是答案。
+
+代码：
+
+* []
+
+```Java
+class Solution {
+    public int maxScore(int[] cardPoints, int k) {
+        int n = cardPoints.length, len = n - k;
+        int sum = 0, cur = 0;
+        for (int i = 0; i < n; i++) sum += cardPoints[i];
+        for (int i = 0; i < len; i++) cur += cardPoints[i]; 
+        int minv = cur;
+        for (int i = len; i < n; i++) { 
+            cur = cur + cardPoints[i] - cardPoints[i - len]; 
+            minv = Math.min(minv, cur);
+        }
+        return sum - minv;
+    }
+}
+```
+
+* []
+
+```C++
+class Solution {
+public:
+    int maxScore(vector<int>& cardPoints, int k) {
+        int n = cardPoints.size(), len = n - k;
+        int sum = 0, cur = 0;
+        for (int i = 0; i < n; i++) sum += cardPoints[i];
+        for (int i = 0; i < len; i++) cur += cardPoints[i]; 
+        int minv = cur;
+        for (int i = len; i < n; i++) { 
+            cur = cur + cardPoints[i] - cardPoints[i - len]; 
+            minv = min(minv, cur);
+        }
+        return sum - minv;
+    }
+};
+```
+
+* []
+
+```Python
+class Solution:
+    def maxScore(self, cardPoints: List[int], k: int) -> int:
+        n, m = len(cardPoints), len(cardPoints) - k
+        total, cur = sum(cardPoints), sum(cardPoints[:m])
+        minv = cur
+        for i in range(m, n):
+            cur = cur + cardPoints[i] - cardPoints[i - m]
+            minv = min(minv, cur)
+        return total - minv
+```
+
+* []
+
+```TypeScript
+function maxScore(cardPoints: number[], k: number): number {
+    const n = cardPoints.length, m = n - k;
+    let tot = 0, cur = 0;
+    for (let i = 0; i < n; i++) tot += cardPoints[i];
+    for (let i = 0; i < m; i++) cur += cardPoints[i];
+    let minv = cur;
+    for (let i = m; i < n; i++) {
+        cur = cur + cardPoints[i] - cardPoints[i - m];
+        minv = Math.min(minv, cur);
+    }
+    return tot - minv;
+};
+```
+
+* 时间复杂度：每个元素最多滑入和滑出窗口一次，复杂度为 $O(n)$
+* 空间复杂度：$O(1)$
+
+---
+
+## 最后
+
+**如果有帮助到你，请给题解点个赞和收藏，让更多的人看到 ~ ("▔□▔)/**
+
+所有题解已经加入 [刷题指南](https://github.com/SharingSource/LogicStack-LeetCode/wiki)，欢迎 star 哦 ~
+

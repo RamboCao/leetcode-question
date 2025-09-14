@@ -1,0 +1,32 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+class Solution {
+    List<Integer> resultList = new ArrayList<>();
+    public List<Integer> inorderTraversal(TreeNode root) {
+       inorderTraversalCore(root);
+       return resultList;
+    }
+    public void inorderTraversalCore(TreeNode root){
+        TreeNode node = root;
+        Deque<TreeNode> deque = new ArrayDeque<>();
+        while (!deque.isEmpty() || node != null){
+            if(node != null){
+                deque.offerLast(node);
+                node = node.left;
+            }else {
+                node = deque.removeLast();
+                resultList.add(node.val);
+                node = node.right;
+            }
+        }
+    }
+}
+//runtime:1 ms
+//memory:37.1 MB

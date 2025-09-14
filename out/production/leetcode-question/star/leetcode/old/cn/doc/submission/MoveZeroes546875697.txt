@@ -1,0 +1,18 @@
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int i = 0;
+        int j = 0;
+        int len = nums.length;
+        while(i < len){
+           if(nums[i] != 0){
+            int temp = nums[i];
+            nums[i] = nums[j];
+            nums[j++] = temp;
+           }
+           i++;
+        }
+    }
+
+}
+//runtime:1 ms
+//memory:45.2 MB

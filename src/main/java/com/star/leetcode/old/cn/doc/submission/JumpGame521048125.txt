@@ -1,0 +1,19 @@
+class Solution {
+    public boolean canJump(int[] nums) {
+        int[] result = new int[nums.length];
+        result[0] = nums[0];
+        if(nums[0] == 0 && nums.length != 1){
+            return false;
+        }
+        for(int i = 1; i < nums.length; i++){
+            // 经过 i 和不经过 i 能跳的最远的距离
+            result[i] = Math.max(result[i-1], i + nums[i]);
+            if(result[i] == i && i != nums.length - 1){
+                return false;
+            }
+        }
+        return true;
+    }
+}
+//runtime:3 ms
+//memory:44.6 MB

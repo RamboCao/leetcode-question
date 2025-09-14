@@ -1,0 +1,29 @@
+### 解题思路
+
+n个节点的二叉树分n种情况讨论，第i种情况以i作为根节点
+当以i作为根节点时，可以分成1....i-1  i  i+1....n   则以i为根节点的可能数结果是左子树的值乘以右子树的值
+当i从1到n进行循环并累加，就可以得到所有值
+
+### 代码
+
+* java
+
+```java
+class Solution {
+    public int numTrees(int n) {
+        int[] dp = new int[n + 1];
+        dp[0] = 1;
+        dp[1] = 1;
+        for (int j = 2; j < n + 1; ++j) {
+            int ans = 0;
+            for (int i = 0; i < j; ++i) {
+                int right = j - i - 1;
+                ans += dp[i] * dp[right];
+            }
+            dp[j] = ans;
+        }
+        return dp[n];
+    }
+}
+```
+
